@@ -1,0 +1,10 @@
+# 开发脚本的产物
+_shots/
+node_modules/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>海隅档案馆 · Arxiu de la Mar</title>
+<meta name="description" content="一张平面图，滚下去就变成一栋可以走进去的档案馆。马略卡岛东南海岸，四个厅，四类读物，一位管理员。">
+<meta name="theme-color" content="#eee9dd">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div id="vignette" aria-hidden="true"></div>
+
+<header id="bar">
+  <span class="mark"><b>海隅档案馆</b><i>Arxiu de la Mar</i></span>
+  <span id="hud" aria-hidden="true">
+    <span>LENS <b id="hud-lens">2.0°</b></span>
+    <span>HEIGHT <b id="hud-height">1 600 m</b></span>
+    <span>CUT <b id="hud-cut">+1.20 m</b></span>
+    <span class="now"><b id="hud-space">图 纸</b></span>
+  </span>
+</header>
+
+<section id="hero">
+  <p class="eyebrow">Cala Serena, Mallorca<span class="hide-sm"> &nbsp;·&nbsp; </span><br class="sm-only">首层平面 &nbsp;·&nbsp; A-101</p>
+  <h1><span class="l"><span>一间档案馆，</span></span><span class="l"><span>最初只是<em>一张图。</em></span></span></h1>
+  <p class="lede"><span class="hide-sm">四十米，从大门到最后一扇朝北的窗。</span>向下滚动：墙从纸上长起来，镜头落到人的高度，穿门而过。四个厅，四类读物，一位住在馆里的管理员。</p>
+  <p class="cue"><i></i>向下滚动</p>
+</section>
+
+<aside id="cap-lift" class="cap"><p class="no">02 &nbsp; 起墙</p><p class="say">图上那些粗黑的地方不是涂黑的，是墙被剖开的地方。剖切面往上走，墙就长出来了。</p></aside>
+<aside id="cap-gate" class="cap"><p class="no">03 &nbsp; 大门 &nbsp; 2.70 × 3.55</p><p class="say">七米八到拱门下。门里的那半个院子，现在还全是线。</p></aside>
+<aside id="cap-court" class="cap"><p class="no">04 &nbsp; 中庭 &nbsp; 8.40 × 10.85</p><p class="say">赤陶、白灰、柑橘、一池水。四个厅都从中庭进门。这是唯一能抬头看天的地方。</p></aside>
+<aside id="cap-maps" class="cap"><p class="no">05 &nbsp; 舆图厅 &nbsp; 1 486 件</p><p class="say">海图、港图、测深手稿。桌上那张 1761 年的港图还没收起来，凑近可以读。</p></aside>
+<aside id="cap-man" class="cap"><p class="no">06 &nbsp; 手稿厅 &nbsp; 3 214 件</p><p class="say">信、账、契约、公证文书。展柜里那封最常被要求看，因为落款处有一只印。</p></aside>
+<aside id="cap-print" class="cap"><p class="no">07 &nbsp; 印本厅 &nbsp; 2 058 件</p><p class="say">这间是通高的。书架一直长到屋顶，梯子顺着走。高窗的光在下午会扫过整面墙。</p></aside>
+<aside id="cap-img" class="cap"><p class="no">08 &nbsp; 影像厅 &nbsp; 4 372 件</p><p class="say">玻璃底片、明信片、田野录音。最后那扇窗朝北，能看见海。<span class="hide-sm"> 这里可以停久一点。</span></p></aside>
+
+<div id="titleblock" aria-hidden="true">
+  <p class="tb-kicker">PROJECT</p>
+  <p class="tb-name">海隅档案馆</p>
+  <p class="tb-latin">Arxiu de la Mar<i>Cala Serena · Mallorca</i></p>
+  <div class="tb-row">
+    <div><span>DRAWING</span><b>首层平面图</b><i>1:100 · +1.20 m</i></div>
+    <div><span>SHEET</span><b>A-101</b><i>2026.11</i></div>
+    <div class="tb-north"><span>N</span><svg viewBox="0 0 20 34" width="14" height="24"><path d="M10 1 L17 30 L10 24 L3 30 Z" fill="currentColor"/></svg></div>
+  </div>
+</div>
+
+<nav id="rail" aria-label="参观路线">
+  <button data-s="0.00"><i>01</i><span>图纸</span></button>
+  <button data-s="0.14"><i>02</i><span>起墙</span></button>
+  <button data-s="0.42"><i>03</i><span>大门</span></button>
+  <button data-s="0.55"><i>04</i><span>中庭</span></button>
+  <button data-s="0.69"><i>05</i><span>舆图</span></button>
+  <button data-s="0.81"><i>06</i><span>手稿</span></button>
+  <button data-s="0.90"><i>07</i><span>印本</span></button>
+  <button data-s="0.975"><i>08</i><span>影像</span></button>
+</nav>
+
+<div id="room-card" hidden>
+  <p class="rc-no"><span id="rc-idx">05</span><span id="rc-count">1 486 件</span></p>
+  <h2 id="rc-name">舆图厅</h2>
+  <p class="rc-latin" id="rc-latin">Sala de Mapes</p>
+  <p class="rc-blurb" id="rc-blurb"></p>
+  <ul class="rc-list" id="rc-list"></ul>
+  <div class="rc-actions">
+    <button id="rc-read">打开藏品</button>
+    <button id="rc-ask" class="ghost">问艾娜</button>
+  </div>
+</div>
+
+<button id="ask-fab" aria-label="问档案管理员艾娜">
+  <span class="dot"></span>问艾娜
+</button>
+
+<div id="reader" hidden>
+  <div class="reader-scrim" data-close></div>
+  <article class="reader-sheet" role="dialog" aria-modal="true" aria-labelledby="rd-title">
+    <button class="reader-close" data-close aria-label="关闭">×</button>
+    <div class="reader-head">
+      <p class="rd-meta"><span id="rd-id">MP-018</span><span id="rd-room">舆图厅</span><span id="rd-date">1761</span></p>
+      <h2 id="rd-title"></h2>
+      <p class="rd-sub" id="rd-sub"></p>
+    </div>
+    <figure class="reader-art" id="rd-art"></figure>
+    <div class="reader-body">
+      <dl class="rd-spec" id="rd-spec"></dl>
+      <p class="rd-quote" id="rd-quote"></p>
+      <div class="rd-text" id="rd-text"></div>
+      <div class="rd-links" id="rd-links"></div>
+      <p class="rd-shelf" id="rd-shelf"></p>
+    </div>
+  </article>
+</div>
+
+<div id="curator" hidden>
+  <div class="cur-head">
+    <span class="cur-face">艾</span>
+    <div><b>艾娜</b><i>档案管理员 · Aina</i></div>
+    <button class="cur-close" data-close aria-label="收起">×</button>
+  </div>
+  <div class="cur-log" id="cur-log"></div>
+  <div class="cur-sugg" id="cur-sugg"></div>
+  <form class="cur-form" id="cur-form">
+    <input id="cur-input" type="text" autocomplete="off" placeholder="问一件藏品，或问它在哪个房间…" aria-label="输入问题">
+    <button type="submit" aria-label="发送">↵</button>
+  </form>
+</div>
+
+<div id="catalog" hidden>
+  <div class="cat-scrim" data-close></div>
+  <div class="cat-sheet">
+    <button class="reader-close" data-close aria-label="关闭">×</button>
+    <p class="cat-eyebrow">Index · 全部馆藏</p>
+    <h2>四类读物，十六件</h2>
+    <div id="cat-list"></div>
+  </div>
+</div>
+
+<div id="loading">
+  <div class="load-inner">
+    <p class="load-mark">ARXIU DE LA MAR</p>
+    <p class="load-title">正在把这张图画完</p>
+    <div class="load-track"><span id="load-bar"></span></div>
+    <p class="load-note">地块、墙、门、四间屋子、一千本书。都在代码里现画。</p>
+  </div>
+</div>
+
+<main id="track" aria-hidden="true"></main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
