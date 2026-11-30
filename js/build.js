@@ -515,16 +515,18 @@ export function buildArchive(M) {
         K.geo(key, 'paperAged', place(c, 3.82, 2.43 + lv * 0.5 + 0.06, nn), 42);
       }
     }
-    // 北墙挂图
+    // 北墙挂图。门洞在墙的正中，图挂在门洞西侧的实墙垛上：
+    // 原来图正对门洞，1.40 m 高的下沿横在 2.68 m 高的门洞前，进出手稿厅得从图下面钻过去。
     {
+      const MX = -2.53; // 西侧墙垛中线：门洞边 -0.86，墙垛外沿 -4.2
       const g = new THREE.PlaneGeometry(2.5, 1.72);
-      K.geo(key, 'chartWall', place(g, 0, 2.28, r.n1 - 0.02), null);
-      K.box(key, 'oak', -1.29, r.n1 - 0.07, 1.29, r.n1 - 0.005, 3.14, 3.2, false);
-      K.box(key, 'oak', -1.29, r.n1 - 0.07, 1.29, r.n1 - 0.005, 1.4, 1.46, false);
-      K.box(key, 'oak', -1.29, r.n1 - 0.07, -1.23, r.n1 - 0.005, 1.4, 3.2, false);
-      K.box(key, 'oak', 1.23, r.n1 - 0.07, 1.29, r.n1 - 0.005, 1.4, 3.2, false);
-      K.box(key, 'brass', -0.72, r.n1 - 0.24, 0.72, r.n1 - 0.17, 3.44, 3.48, false);
-      K.box(key, 'lamp', -0.64, r.n1 - 0.22, 0.64, r.n1 - 0.19, 3.37, 3.44, false);
+      K.geo(key, 'chartWall', place(g, MX, 2.28, r.n1 - 0.02), null);
+      K.box(key, 'oak', MX - 1.29, r.n1 - 0.07, MX + 1.29, r.n1 - 0.005, 3.14, 3.2, false);
+      K.box(key, 'oak', MX - 1.29, r.n1 - 0.07, MX + 1.29, r.n1 - 0.005, 1.4, 1.46, false);
+      K.box(key, 'oak', MX - 1.29, r.n1 - 0.07, MX - 1.23, r.n1 - 0.005, 1.4, 3.2, false);
+      K.box(key, 'oak', MX + 1.23, r.n1 - 0.07, MX + 1.29, r.n1 - 0.005, 1.4, 3.2, false);
+      K.box(key, 'brass', MX - 0.72, r.n1 - 0.24, MX + 0.72, r.n1 - 0.17, 3.44, 3.48, false);
+      K.box(key, 'lamp', MX - 0.64, r.n1 - 0.22, MX + 0.64, r.n1 - 0.19, 3.37, 3.44, false);
     }
     // 地球仪
     K.geo(key, 'oak', place(new THREE.CylinderGeometry(0.24, 0.3, 0.07, 16), -3.0, 0.035, 12.7), 40);

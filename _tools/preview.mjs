@@ -14,7 +14,7 @@ const errs = [];
 page.on('pageerror', e => errs.push(e.message));
 await page.goto('http://127.0.0.1:8123/?capture', { waitUntil: 'domcontentloaded' });
 await page.waitForFunction('window.__ready === true', null, { timeout: 200000 });
-const shots = [['01-sheet', 0], ['02-lift', 0.22], ['03-gate', 0.45], ['04-court', 0.56], ['05-maps', 0.74], ['06-manuscripts', 0.85], ['07-printed', 0.95], ['08-finale', 1]];
+const shots = [['01-sheet', 0], ['02-lift', 0.22], ['03-gate', 0.45], ['04-court', 0.56], ['05-maps', 0.752], ['06-manuscripts', 0.85], ['07-printed', 0.95], ['08-finale', 1]];
 for (const [name, s] of shots) {
   await page.evaluate((v) => window.__frame(v), s);
   await page.waitForTimeout(260);

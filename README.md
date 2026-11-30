@@ -66,7 +66,10 @@ assets/tex/           Poly Haven 的 CC0 贴图（赤陶、石灰、橡木、石
 assets/fonts/         自托管拉丁字体
 _tools/shot.mjs       截图脚本（开发用）
 _tools/preview.mjs    批量出 preview/ 里的截图（开发用）
+CHANGELOG.md          版本记录
 ```
+
+改了什么、哪一版改的，看 [CHANGELOG.md](CHANGELOG.md)。
 
 两个 `_tools/` 脚本要本机装有 playwright-core 和一个 Chromium，路径用环境变量指进去：
 
