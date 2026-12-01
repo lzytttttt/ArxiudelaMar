@@ -20,20 +20,40 @@ for (const [name, s] of shots) {
   await page.waitForTimeout(260);
   await page.screenshot({ path: `preview/${name}.png` });
 }
-// 打开一件藏品
+
+// 打开一件藏品：被朱砂涂黑的那张海图
 await page.evaluate(() => window.__frame(0.74));
 await page.waitForTimeout(400);
-await page.click('#rc-read');
-await page.waitForTimeout(800);
+await page.evaluate(() => window.__ui.openItem('MP-026'));
+await page.waitForTimeout(900);
 await page.screenshot({ path: 'preview/09-reading.png' });
-await page.keyboard.press('Escape');
+
+// 灯箱上的第六张底片，增亮以后
+await page.evaluate(() => window.__ui.openItem('IM-045'));
+await page.waitForTimeout(700);
+await page.evaluate(() => document.querySelector('[data-tool="light"]')?.click());
+await page.waitForTimeout(500);
+await page.screenshot({ path: 'preview/10-plate.png' });
+await page.evaluate(() => window.__ui.closeAll());
 await page.waitForTimeout(300);
+
 // 管理员
 await page.click('#ask-fab');
 await page.waitForTimeout(300);
-await page.fill('#cur-input', '哪几件跟海有关？');
-await page.press('#cur-input', 'Enter');
-await page.waitForTimeout(3000);
-await page.screenshot({ path: 'preview/10-curator.png' });
+await page.evaluate(() => window.__ui.askCurator('影像厅灯箱上最后那张底片，窗玻璃里站着谁？'));
+await page.waitForTimeout(6500);
+await page.screenshot({ path: 'preview/11-curator.png' });
+await page.evaluate(() => window.__ui.closeAll());
+await page.waitForTimeout(300);
+
+// 终幕：四拍里各取一张
+await page.evaluate(() => window.__ui.startFinalCurtain());
+await page.waitForTimeout(7200);
+await page.screenshot({ path: 'preview/12-final-plan.png' });
+await page.waitForTimeout(7600);
+await page.screenshot({ path: 'preview/13-final-card.png' });
+await page.waitForTimeout(2600);
+await page.screenshot({ path: 'preview/14-final-close.png' });
+
 console.log('errors', JSON.stringify(errs.slice(0,4)));
 await browser.close();

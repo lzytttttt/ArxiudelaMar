@@ -1,4 +1,4 @@
-// 海隅档案馆：一页纸，滚下去就变成一栋楼。
+// 死潮档案馆：一页纸，滚下去就变成一栋楼。
 
 import * as THREE from 'three';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';

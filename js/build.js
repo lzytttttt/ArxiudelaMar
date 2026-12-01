@@ -1,4 +1,4 @@
-// 海隅档案馆：整个模型。同一栋楼既用来画平面图，也用来走进去。
+// 死潮档案馆：整个模型。同一栋楼既用来画平面图，也用来走进去。
 // 平面坐标 (x, n) 转成 three.js 坐标靠 z = -n。
 
 import * as THREE from 'three';
@@ -946,11 +946,11 @@ export function buildArchive(M) {
 // 交互点：馆里可以拿起来读的东西
 export function interactives() {
   return [
-    { id: 'court-index', room: 'court', kind: 'index', x: 2.55, y: 1.72, n: 11.2, label: '馆藏索引', hint: '四类馆藏，十六件选展' },
-    { id: 'maps-chart', room: 'maps', kind: 'item', item: 'MP-026', x: 0, y: 0.95, n: 15.35, label: '桌上的海图', hint: '展开阅读' },
-    { id: 'man-letter', room: 'man', kind: 'item', item: 'MN-031', x: 3.7, y: 1.3, n: 25.25, label: '展柜里的信', hint: '展开阅读' },
-    { id: 'print-folio', room: 'print', kind: 'item', item: 'PR-046', x: 0, y: 0.88, n: 30.0, label: '摊开的对开本', hint: '展开阅读' },
-    { id: 'img-viewer', room: 'img', kind: 'item', item: 'IM-045', x: 0, y: 0.84, n: 37.3, label: '看片器', hint: '看一张底片' },
+    { id: 'court-index', room: 'court', kind: 'index', x: 2.55, y: 1.72, n: 11.2, label: '未归架总目', hint: '四类馆藏，十六件' },
+    { id: 'maps-chart', room: 'maps', kind: 'item', item: 'MP-026', x: 0, y: 0.95, n: 15.35, label: '被涂黑的海图', hint: '展开阅读' },
+    { id: 'man-letter', room: 'man', kind: 'item', item: 'MN-031', x: 3.7, y: 1.3, n: 25.25, label: '展柜里的盐账', hint: '展开阅读' },
+    { id: 'print-folio', room: 'print', kind: 'item', item: 'PR-046', x: 0, y: 0.88, n: 30.0, label: '剜空的旧周报', hint: '展开阅读' },
+    { id: 'img-viewer', room: 'img', kind: 'item', item: 'IM-045', x: 0, y: 0.84, n: 37.3, label: '灯箱上的底片', hint: '看一张底片' },
   ];
 }
 

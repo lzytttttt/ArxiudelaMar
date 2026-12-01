@@ -1,4 +1,4 @@
-// 海隅档案馆 · Arxiu de la Mar
+// 死潮档案馆 · Arxiu de la Marea Morta
 //
 // 全部尺寸单位是米。平面坐标 (x, n)：x 向东，n 向北，从围墙外皮量起。
 // 在 three.js 里 z = -n，所以「向北走」就是朝 -z 走，正是相机默认朝向。
@@ -81,10 +81,10 @@ export const SPACES = [
 export const OUT_SWEEP = { ox: 0, oz: 18, dx: 0, dz: -1, len: 66 };
 
 export const PROJECT = {
-  name: '海隅档案馆',
-  latin: 'Arxiu de la Mar',
+  name: '死潮档案馆',
+  latin: 'Arxiu de la Marea Morta',
   place: 'Cala Serena · Mallorca',
-  drawing: '首层平面图',
+  drawing: '首层复测平面',
   sheet: 'A-101',
   scale: '1:100',
   date: '2026.11',

@@ -229,11 +229,11 @@ export function buildSheet({ frame, portrait, labelScale = 1, anisotropy = 8, pl
   if (!portrait) {
     textBlock(
       [
-        { t: '图 注', cap: 0.34, weight: 600, track: 0.16 },
-        { t: '一 · 本图为首层平面，剖切高度 +1.20 m。', cap: 0.26, alpha: 0.8 },
-        { t: '二 · 中庭露天；四个展厅由中庭依次进入，门洞居中。', cap: 0.26, alpha: 0.8 },
-        { t: '三 · 两翼为门房、书店、书库、办公室与修复室，层高 3.00 m。', cap: 0.26, alpha: 0.8 },
-        { t: '四 · 屋盖另见图 A-102；后园朝向东北，可望海。', cap: 0.26, alpha: 0.8 },
+        { t: '图　注', cap: 0.34, weight: 600, track: 0.16 },
+        { t: '一 · 本图为 1620 年旧商馆首层复测平面，剖切高度 +1.20 m。', cap: 0.26, alpha: 0.8 },
+        { t: '二 · 1620 年建档全长 38.40 m，1974 年复测全长 40.00 m，差值未明。', cap: 0.26, alpha: 0.8 },
+        { t: '三 · 四座展厅由南向北依次收暗，尽头北窗外为深海垂直石崖。', cap: 0.26, alpha: 0.8 },
+        { t: '四 · 潮位低于 -0.42 m 时，请勿靠近北墙灰缝，勿留滞馆内。', cap: 0.26, alpha: 0.8 },
       ],
       { room: 'out', x: bx0 + 8.2, n: bn0 + 6.4, align: 'left', fade: true }
     );
